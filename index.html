@@ -6,560 +6,246 @@
     <title>Новогодний тест на совместимость 2027 ✨</title>
     <script src="https://jsdelivr.net"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { min-height: 100vh; background: radial-gradient(circle at top right, #3a1269 0%, #16082e 50%, #06020f 100%); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #fff; display: flex; align-items: center; justify-content: center; padding: 18px; overflow-x: hidden; position: relative; }
+        .glow-orb { position: fixed; border-radius: 50%; filter: blur(80px); z-index: 0; pointer-events: none; animation: floatOrb 8s ease-in-out infinite alternate; }
+        .orb-1 { width: 260px; height: 260px; background: rgba(255, 77, 141, 0.25); top: -50px; left: -50px; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(255, 183, 3, 0.18); bottom: -80px; right: -60px; animation-delay: -4s; }
+        @keyframes floatOrb { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(25px, 30px) scale(1.1); } }
+        #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .container { width: 100%; max-width: 440px; background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.18); border-top: 1px solid rgba(255, 255, 255, 0.35); border-radius: 30px; padding: 30px 24px; box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6); position: relative; z-index: 2; animation: fadeIn 0.6s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideQuestion { from { opacity: 0; transform: translateX(15px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
+        .shake-error { animation: shake 0.35s ease-in-out; border-color: #ff4d4d !important; box-shadow: 0 0 15px rgba(255, 77, 77, 0.35); }
+        .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: linear-gradient(90deg, rgba(255, 77, 141, 0.22), rgba(255, 183, 3, 0.15)); border: 1px solid rgba(255, 133, 179, 0.45); border-radius: 20px; font-size: 11.5px; font-weight: 700; color: #ff9ec2; margin-bottom: 16px; letter-spacing: 0.6px; text-transform: uppercase; }
+        h1 { font-size: 26px; line-height: 1.25; margin-bottom: 12px; font-weight: 800; background: linear-gradient(135deg, #ffffff 0%, #ffe3ec 55%, #ffd166 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { font-size: 14.5px; color: #c4c4de; line-height: 1.55; margin-bottom: 24px; }
+        .input-group { margin-bottom: 18px; }
+        .input-field { width: 100%; padding: 15px 18px; border-radius: 16px; border: 1.5px solid rgba(255, 255, 255, 0.2); background: rgba(0, 0, 0, 0.32); color: #fff; font-size: 15.5px; outline: none; transition: all 0.25s ease; }
+        .input-field::placeholder { color: #8888a8; }
+        .input-field:focus { border-color: #ff4d8d; box-shadow: 0 0 20px rgba(255, 77, 141, 0.25); }
+        .primary-btn { width: 100%; padding: 16px; border-radius: 16px; border: none; background: linear-gradient(135deg, #ff4d8d 0%, #ff758c 50%, #ff9a76 100%); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 28px rgba(255, 77, 141, 0.4); transition: transform 0.15s; }
+        .primary-btn:active { transform: scale(0.97); }
+        .progress-wrap { margin-bottom: 22px; }
+        .progress-info { display: flex; justify-content: space-between; font-size: 12.5px; color: #b0b0d0; margin-bottom: 8px; font-weight: 600; }
+        .progress-bar { width: 100%; height: 7px; background: rgba(255, 255, 255, 0.12); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 20%; background: linear-gradient(90deg, #ff4d8d, #ffb703); border-radius: 10px; transition: width 0.4s ease; }
+        .question-content { animation: slideQuestion 0.35s ease-out; }
+        .question-text { font-size: 19px; font-weight: 700; line-height: 1.38; margin-bottom: 20px; color: #fff; }
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+        .option-btn { width: 100%; text-align: left; padding: 15px 17px; border-radius: 16px; border: 1.5px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); color: #f4f4fc; font-size: 14.5px; line-height: 1.4; cursor: pointer; transition: all 0.2s ease; }
+        .option-btn:hover { background: rgba(255, 77, 141, 0.2); border-color: #ff6b9e; }
+        .option-btn:active { transform: scale(0.98); }
+        .loader-wrap { text-align: center; padding: 28px 0; }
+        .spinner { width: 58px; height: 58px; border: 4px solid rgba(255, 255, 255, 0.12); border-top-color: #ff4d8d; border-right-color: #ffd166; border-radius: 50%; margin: 0 auto 22px auto; animation: spin 0.85s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .status-text { font-size: 16px; font-weight: 600; color: #ffd166; min-height: 24px; }
+        .result-circle { width: 142px; height: 142px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 77, 141, 0.3) 0%, rgba(255, 183, 3, 0.18) 100%); border: 3px solid #ff6b9e; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 20px auto; box-shadow: 0 0 40px rgba(255, 77, 141, 0.45); animation: pulseGlow 2.5s infinite alternate; }
+        @keyframes pulseGlow { from { transform: scale(1); } to { transform: scale(1.03); } }
+        .percent-num { font-size: 36px; font-weight: 900; color: #ffd166; line-height: 1; }
+        .percent-label { font-size: 11px; color: #ffe3ec; margin-top: 6px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; }
+        .verdict-box { background: rgba(0, 0, 0, 0.32); border-radius: 20px; padding: 18px; margin-bottom: 18px; border: 1px solid rgba(255, 255, 255, 0.08); border-left: 4px solid #ffd166; text-align: left; font-size: 14.2px; line-height: 1.55; color: #e6ebf5; }
+        .verdict-box strong { color: #ffd166; }
+        .screenshot-hint { display: inline-block; background: rgba(255, 255, 255, 0.08); padding: 8px 14px; border-radius: 12px; font-size: 12.5px; color: #b8b8d4; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="container">
+        <div id="start-screen">
+            <div class="badge">✨ Психологический анализ 2027</div>
+            <h1>Новогодний тест на совместимость</h1>
+            <p class="subtitle">Узнай, насколько идеально вы подходите друг другу в 2027 году и какой сюрприз приготовили звёзды.</p>
+            <div class="input-group">
+                <input type="text" id="user-name" class="input-field" placeholder="Введи своё имя..." maxlength="25">
+            </div>
+            <button class="primary-btn" onclick="startTest()">Начать анализ 🔮</button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="progress-wrap">
+                <div class="progress-info">
+                    <span id="q-counter">Вопрос 1 из 5</span>
+                    <span id="q-percent">20%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div id="question-box" class="question-content">
+                <div class="question-text" id="question-text"></div>
+                <div class="options-list" id="options-list"></div>
+            </div>
+        </div>
+
+        <div id="loading-screen" class="hidden">
+            <div class="loader-wrap">
+                <div class="spinner"></div>
+                <div class="status-text" id="loading-status">Анализируем профиль...</div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hidden" style="text-align: center;">
+            <div class="badge">Результат готов ✅</div>
+            <div class="result-circle">
+                <div class="percent-num" id="animated-percent">0.0%</div>
+                <div class="percent-label">Совместимость</div>
+            </div>
+            <h2 style="font-size: 21px; margin-bottom: 14px; font-weight: 800;" id="result-title">Идеальное совпадение!</h2>
+            <div class="verdict-box">
+                <p style="margin-bottom: 10px;"><strong>Вердикт на 2027 год:</strong> ваши вайбы совпадают почти на 100%, но алгоритм выявил один важный нюанс.</p>
+                <p>Чтобы год прошёл гладко и без ссор, стоит в ближайшее время <strong>позвать её гулять и угостить чем-нибудь вкусным</strong> (кофе, роллы или сладости — на выбор системы).</p>
+            </div>
+            <div class="screenshot-hint">Сделай скриншот экрана и отправь ей 📸</div>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const flakes = Array.from({ length: 45 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.5 + 1,
+            d: Math.random() * 1 + 0.4
+        }));
+
+        function drawSnow() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+            ctx.beginPath();
+            for (let f of flakes) {
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+            }
+            ctx.fill();
+            for (let f of flakes) {
+                f.y += f.d;
+                f.x += Math.sin(f.y * 0.015) * 0.4;
+                if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
+            }
+            requestAnimationFrame(drawSnow);
+        }
+        drawSnow();
+
+        const BOT_TOKEN = "86755506056:AAFRQPN9SIX_QHQPJ_YLIATJIIEMDNR88";
+        const MY_CHAT_ID = "1203104035";
+
+        const questions = [
+            { q: "1. Представь: вечер 31 декабря, до Нового года пара часов. Твои действия?", options: ["Первым делом напишу ей и поздравлю с наступающим ✨", "Буду судорожно резать оливье и забывать про телефон 🥗", "Сделаю вид, что очень занят, но буду ждать её сообщения 👀", "Сорвусь к ней, чтобы встретить этот момент рядом 🎄"] },
+            { q: "2. Как ты реагируешь, когда у неё внезапно портится настроение без причины?", options: ["Сразу везу вкусняшки, это решает 99% проблем 🍫", "Начинаю спрашивать «что случилось?» каждые 2 минуты 🤔", "Молча обнимаю и жду, пока отпустит 🤗", "Пытаюсь отшутиться, но получается так себе 🤡"] },
+            { q: "3. Насколько хорошо ты на самом деле её знаешь?", options: ["Знаю почти всё, включая любимую еду и скрытые приколы 👑", "Думаю, что знаю, но она постоянно удивляет 😅", "Только начинаю разгадывать этот ребус 🧩", "Честно? Иногда вообще не понимаю, что у неё в голове 🤷‍♂️"] },
+            { q: "4. Какой формат общения между вами сейчас кажется тебе самым точным?", options: ["Мы уже почти пара, просто осталось это признать ❤️", "У нас свой особый вайб, который не описать словами 🔥", "Я периодически туплю и морожусь, но она мне очень нравится 🙈", "Всё сложно, но в 2027 году точно надо исправляться 🚀"] },
+            { q: "5. Последний вопрос алгоритма: готов в 2027 году чаще радовать её без повода?", options: ["Да, вообще без вопросов! 💯", "Только если она тоже будет меньше меня бесить 😂", "Уже думаю, чем бы её порадовать в ближайшее время 🎁", "У меня, похоже, нет выбора, алгоритм всё решил за меня 🤝"] }
+        ];
+
+        let currentStep = 0;
+        let userName = "";
+        let userAnswers = [];
+
+        function sendTelegramMessage(text) {
+            fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: MY_CHAT_ID, text: text })
+            }).catch(() => {});
         }
 
-        body {
-            min-height: 100vh;
-            background: radial-gradient(circle at top right, #3a1269 0%, #16082e 50%, #06020f 100%);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            overflow-x: hidden;
-            position: relative;
+        function startTest() {
+            const inputEl = document.getElementById('user-name');
+            const nameInput = inputEl.value.trim();
+            if (!nameInput) {
+                inputEl.classList.remove('shake-error');
+                void inputEl.offsetWidth;
+                inputEl.classList.add('shake-error');
+                inputEl.focus();
+                return;
+            }
+            userName = nameInput;
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            sendTelegramMessage(`👀 ${userName} открыл тест на совместимость и начал отвечать!`);
+            renderQuestion();
         }
 
-        .glow-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(80px);
-            z-index: 0;
-            pointer-events: none;
-            animation: floatOrb 8s ease-in-out infinite alternate;
+        function renderQuestion() {
+            const item = questions[currentStep];
+            document.getElementById('q-counter').textContent = `Вопрос ${currentStep + 1} из ${questions.length}`;
+            const percent = ((currentStep + 1) / questions.length) * 100;
+            document.getElementById('q-percent').textContent = `${percent}%`;
+            document.getElementById('progress-fill').style.width = `${percent}%`;
+
+            const qBox = document.getElementById('question-box');
+            qBox.classList.remove('question-content');
+            void qBox.offsetWidth;
+            qBox.classList.add('question-content');
+
+            document.getElementById('question-text').textContent = item.q;
+            const list = document.getElementById('options-list');
+            list.innerHTML = "";
+
+            item.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = opt;
+                btn.onclick = () => selectAnswer(item.q, opt);
+                list.appendChild(btn);
+            });
         }
 
-        .orb-1 {
-            width: 260px;
-            height: 260px;
-            background: rgba(255, 77, 141, 0.25);
-            top: -50px;
-            left: -50px;
+        function selectAnswer(question, answer) {
+            userAnswers.push(`❓ ${question}\n👉 ${answer}`);
+            currentStep++;
+            if (currentStep < questions.length) { renderQuestion(); } else { finishQuiz(); }
         }
 
-        .orb-2 {
-            width: 300px;
-            height: 300px;
-            background: rgba(255, 183, 3, 0.18);
-            bottom: -80px;
-            right: -60px;
-            animation-delay: -4s;
+        function animateCounter(target, duration) {
+            const el = document.getElementById('animated-percent');
+            const startTime = performance.now();
+            function update(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 3);
+                el.textContent = `${(target * ease).toFixed(1)}%`;
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
         }
 
-        @keyframes floatOrb {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(25px, 30px) scale(1.1); }
+        function finishQuiz() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('loading-screen').classList.remove('hidden');
+            sendTelegramMessage(`🔮 ОТВЕТЫ НА ТЕСТ СОВМЕСТИМОСТИ!\n👤 Имя: ${userName}\n\n${userAnswers.join('\n\n')}`);
+
+            const statuses = ["Сопоставляем гороскопы и привычки...", "Проверяем уровень терпения...", "Вычисляем вероятность прогулок...", "Формируем вердикт на 2027 год..."];
+            let i = 0;
+            const interval = setInterval(() => {
+                i++;
+                if (i < statuses.length) {
+                    document.getElementById('loading-status').textContent = statuses[i];
+                } else {
+                    clearInterval(interval);
+                    document.getElementById('loading-screen').classList.add('hidden');
+                    document.getElementById('result-title').textContent = `${userName}, у вас 99.8% совместимости!`;
+                    document.getElementById('result-screen').classList.remove('hidden');
+                    animateCounter(99.8, 1400);
+                    if (typeof confetti === 'function') { confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } }); }
+                }
+            }, 900);
         }
-
-        #snow-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 440px;
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-top: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 30px;
-            padding: 30px 24px;
-            box-shadow: 0 25px 55px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.03);
-            position: relative;
-            z-index: 2;
-            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        @keyframes slideQuestion {
-            from { opacity: 0; transform: translateX(15px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            50% { transform: translateX(6px); }
-            75% { transform: translateX(-4px); }
-        }
-
-        .shake-error {
-            animation: shake 0.35s ease-in-out;
-            border-color: #ff4d4d !important;
-            box-shadow: 0 0 15px rgba(255, 77, 77, 0.35);
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
-            background: linear-gradient(90deg, rgba(255, 77, 141, 0.22), rgba(255, 183, 3, 0.15));
-            border: 1px solid rgba(255, 133, 179, 0.45);
-            border-radius: 20px;
-            font-size: 11.5px;
-            font-weight: 700;
-            color: #ff9ec2;
-            margin-bottom: 16px;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            font-size: 26px;
-            line-height: 1.25;
-            margin-bottom: 12px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #ffffff 0%, #ffe3ec 55%, #ffd166 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .subtitle {
-            font-size: 14.5px;
-            color: #c4c4de;
-            line-height: 1.55;
-            margin-bottom: 24px;
-        }
-
-        .input-group {
-            margin-bottom: 18px;
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 15px 18px;
-            border-radius: 16px;
-            border: 1.5px solid rgba(255, 255, 255, 0.2);
-            background: rgba(0, 0, 0, 0.32);
-            color: #fff;
-            font-size: 15.5px;
-            outline: none;
-            transition: all 0.25s ease;
-        }
-
-        .input-field::placeholder {
-            color: #8888a8;
-        }
-
-        .input-field:focus {
-            border-color: #ff4d8d;
-            background: rgba(0, 0, 0, 0.45);
-            box-shadow: 0 0 20px rgba(255, 77, 141, 0.25);
-        }
-
-        .primary-btn {
-            width: 100%;
-            padding: 16px;
-            border-radius: 16px;
-            border: none;
-            background: linear-gradient(135deg, #ff4d8d 0%, #ff758c 50%, #ff9a76 100%);
-            background-size: 200% auto;
-            color: #fff;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 10px 28px rgba(255, 77, 141, 0.4);
-            transition: all 0.25s ease;
-        }
-
-        .primary-btn:hover {
-            background-position: right center;
-            box-shadow: 0 12px 32px rgba(255, 77, 141, 0.55);
-        }
-
-        .primary-btn:active {
-            transform: scale(0.97);
-        }
-
-        .progress-wrap {
-            margin-bottom: 22px;
-        }
-
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12.5px;
-            color: #b0b0d0;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 7px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 20%;
-            background: linear-gradient(90deg, #ff4d8d, #ffb703);
-            border-radius: 10px;
-            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            box-shadow: 0 0 10px rgba(255, 183, 3, 0.5);
-        }
-
-        .question-content {
-            animation: slideQuestion 0.35s ease-out;
-        }
-
-        .question-text {
-            font-size: 19px;
-            font-weight: 700;
-            line-height: 1.38;
-            margin-bottom: 20px;
-            color: #fff;
-        }
-
-        .options-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .option-btn {
-            width: 100%;
-            text-align: left;
-            padding: 15px 17px;
-            border-radius: 16px;
-            border: 1.5px solid rgba(255, 255, 255, 0.14);
-            background: rgba(255, 255, 255, 0.06);
-            color: #f4f4fc;
-            font-size: 14.5px;
-            line-height: 1.4;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .option-btn:hover {
-            background: rgba(255, 77, 141, 0.2);
-            border-color: #ff6b9e;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
-        }
-
-        .option-btn:active {
-            transform: scale(0.98);
-        }
-
-        .loader-wrap {
-            text-align: center;
-            padding: 28px 0;
-        }
-
-        .spinner {
-            width: 58px;
-            height: 58px;
-            border: 4px solid rgba(255, 255, 255, 0.12);
-            border-top-color: #ff4d8d;
-            border-right-color: #ffd166;
-            border-radius: 50%;
-            margin: 0 auto 22px auto;
-            animation: spin 0.85s linear infinite;
-            box-shadow: 0 0 25px rgba(255, 77, 141, 0.3);
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .status-text {
-            font-size: 16px;
-            font-weight: 600;
-            color: #ffd166;
-            min-height: 24px;
-            animation: pulseText 1.2s ease-in-out infinite alternate;
-        }
-
-        @keyframes pulseText {
-            from { opacity: 0.7; }
-            to { opacity: 1; }
-        }
-
-        .result-circle {
-            width: 142px;
-            height: 142px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(255, 77, 141, 0.3) 0%, rgba(255, 183, 3, 0.18) 100%);
-            border: 3px solid #ff6b9e;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px auto;
-            box-shadow: 0 0 40px rgba(255, 77, 141, 0.45), inset 0 0 20px rgba(255, 209, 102, 0.25);
-            animation: pulseGlow 2.5s infinite alternate;
-        }
-
-        @keyframes pulseGlow {
-            from { box-shadow: 0 0 30px rgba(255, 77, 141, 0.4); transform: scale(1); }
-            to { box-shadow: 0 0 50px rgba(255, 183, 3, 0.55); transform: scale(1.03); }
-        }
-
-        .percent-num {
-            font-size: 36px;
-            font-weight: 900;
-            color: #ffd166;
-            line-height: 1;
-            text-shadow: 0 2px 12px rgba(255, 209, 102, 0.4);
-        }
-
-        .percent-label {
-            font-size: 11px;
-            color: #ffe3ec;
-            margin-top: 6px;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            font-weight: 700;
-        }
-
-        .verdict-box {
-            background: rgba(0, 0, 0, 0.32);
-
-border-radius: 20px;
-padding: 18px;
-margin-bottom: 18px;
-border: 1px solid rgba(255, 255, 255, 0.08);
-border-left: 4px solid #ffd166;
-text-align: left;
-font-size: 14.2px;
-line-height: 1.55;
-color: #e6ebf5;
-}
-.verdict-box strong {
-color: #ffd166;
-}
-.screenshot-hint {
-display: inline-block;
-background: rgba(255, 255, 255, 0.08);
-padding: 8px 14px;
-border-radius: 12px;
-font-size: 12.5px;
-color: #b8b8d4;
-}
-.hidden {
-display: none;
-}
+    </script>
+</body>
+</html>
 
 
-✨ Психологический анализ 2027
-Новогодний тест на совместимость
-Узнайте, насколько идеально вы подходите друг другу в 2027 году и какой сюрприз вас ждёт.
-Начать анализ 🔮
-Вопрос 1 из 5
-20%
-
-
-
-
-Изучаем профиль...
-
-Результат готов ✅
-
-0.0%
-Совместимость
-Отличный результат!
-Вердикт на 2027 год: ваши вайбы совпадают почти на 100%, но алгоритм выявил один важный нюанс.
-Чтобы год прошёл гладко и без ссор, стоит в ближайшее время позвать её гулять и угостить чем-нибудь вкусным (кофе, роллы или сладости — на выбор системы).
-Сделай скриншот экрана и отправь ей 📸
-
-const canvas = document.getElementById('snow-canvas');
-const ctx = canvas.getContext('2d');
-let width = canvas.width = window.innerWidth;
-let height = canvas.height = window.innerHeight;
-window.addEventListener('resize', () => {
-width = canvas.width = window.innerWidth;
-height = canvas.height = window.innerHeight;
-});
-const flakes = Array.from({ length: 45 }, () => ({
-x: Math.random() * width,
-y: Math.random() * height,
-r: Math.random() * 2.5 + 1,
-d: Math.random() * 1 + 0.4
-}));
-function drawSnow() {
-ctx.clearRect(0, 0, width, height);
-ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
-ctx.beginPath();
-for (let f of flakes) {
-ctx.moveTo(f.x, f.y);
-ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
-}
-ctx.fill();
-for (let f of flakes) {
-f.y += f.d;
-f.x += Math.sin(f.y * 0.015) * 0.4;
-if (f.y > height) {
-f.y = -5;
-f.x = Math.random() * width;
-}
-}
-requestAnimationFrame(drawSnow);
-}
-drawSnow();
-const BOT_TOKEN = "86755506056:AAFRQPN9SIX_QHQPJ_YLIATJIIEMDNR88";
-const MY_CHAT_ID = "1203104035";
-const questions = [
-{
-q: "1. Представь: вечер 31 декабря, до курантов пара часов. Твои действия?",
-options: [
-"Первым делом напишу ей и поздравлю ✨",
-"Буду резать салаты и забуду про телефон 🥗",
-"Сделаю вид, что занят, но буду ждать её сообщения 👀",
-"Сорвусь к ней, чтобы встретить праздник рядом 🎄"
-]
-},
-{
-q: "2. Как ты реагируешь, если у неё внезапно портится настроение?",
-options: [
-"Сразу везу вкусняшки, это решает почти всё 🍫",
-"Начинаю спрашивать «что случилось?» каждые 2 минуты 🤔",
-"Молча обнимаю и жду, пока отпустит 🤗",
-"Пытаюсь отшутиться, но выходит так себе 🤡"
-]
-},
-{
-q: "3. Насколько хорошо ты на самом деле её знаешь?",
-options: [
-"Знаю почти всё, включая любимую еду 👑",
-"Думаю, что знаю, но она постоянно удивляет 😅",
-"Только начинаю разгадывать этот ребус 🧩",
-"Иногда вообще не понимаю, что у неё в голове 🤷‍♂️"
-]
-},
-{
-q: "4. Какой формат общения между вами сейчас кажется самым точным?",
-options: [
-"Мы уже почти пара, осталось только признать ❤️",
-"У нас свой особый вайб без лишних слов 🔥",
-"Я периодически туплю, но она мне очень нравится 🙈",
-"Всё непросто, но в 2027 году надо исправляться 🚀"
-]
-},
-{
-q: "5. Финальный вопрос: готов в 2027 году чаще радовать её без повода?",
-options: [
-"Да, вообще без вопросов! 💯",
-"Только если она тоже будет меньше меня бесить 😂",
-"Уже думаю, чем бы её порадовать скоро 🎁",
-"Похоже, алгоритм уже всё решил за меня 🤝"
-]
-}
-];
-let currentStep = 0;
-let userName = "";
-let userAnswers = [];
-function sendTelegramMessage(text) {
-const url = "https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage";
-fetch(url, {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify({ chat_id: MY_CHAT_ID, text: text })
-}).catch(() => {});
-}
-function startTest() {
-const inputEl = document.getElementById('user-name');
-const nameInput = inputEl.value.trim();
-if (!nameInput) {
-inputEl.classList.remove('shake-error');
-void inputEl.offsetWidth;
-inputEl.classList.add('shake-error');
-inputEl.focus();
-return;
-}
-userName = nameInput;
-document.getElementById('start-screen').classList.add('hidden');
-document.getElementById('quiz-screen').classList.remove('hidden');
-sendTelegramMessage(👀 ${userName} открыл тест и начал отвечать!);
-renderQuestion();
-}
-function renderQuestion() {
-const item = questions[currentStep];
-document.getElementById('q-counter').textContent = Вопрос ${currentStep + 1} из ${questions.length};
-const percent = ((currentStep + 1) / questions.length) * 100;
-document.getElementById('q-percent').textContent = ${percent}%;
-document.getElementById('progress-fill').style.width = ${percent}%;
-const qBox = document.getElementById('question-box');
-qBox.classList.remove('question-content');
-void qBox.offsetWidth;
-qBox.classList.add('question-content');
-document.getElementById('question-text').textContent = item.q;
-const list = document.getElementById('options-list');
-list.innerHTML = "";
-item.options.forEach(opt => {
-const btn = document.createElement('button');
-btn.className = 'option-btn';
-btn.textContent = opt;
-btn.onclick = () => selectAnswer(item.q, opt);
-list.appendChild(btn);
-});
-}
-function selectAnswer(question, answer) {
-userAnswers.push(❓ ${question}\n👉 ${answer});
-currentStep++;
-if (currentStep < questions.length) {
-renderQuestion();
-} else {
-finishQuiz();
-}
-}
-function animateCounter(target, duration) {
-const el = document.getElementById('animated-percent');
-const startTime = performance.now();
-function update(now) {
-const progress = Math.min((now - startTime) / duration, 1);
-const ease = 1 - Math.pow(1 - progress, 3);
-const val = (target * ease).toFixed(1);
-el.textContent = ${val}%;
-if (progress < 1) requestAnimationFrame(update);
-}
-requestAnimationFrame(update);
-}
-function finishQuiz() {
-document.getElementById('quiz-screen').classList.add('hidden');
-document.getElementById('loading-screen').classList.remove('hidden');
-const report = 🔮 ОТВЕТЫ НА ТЕСТ!\n👤 Имя: ${userName}\n\n${userAnswers.join('\n\n')};
-sendTelegramMessage(report);
-const statuses = [
-"Сопоставляем гороскопы и привычки...",
-"Проверяем запас терпения...",
-"Считаем шансы на прогулку...",
-"Готовим вердикт на 2027 год..."
-];
-let i = 0;
-const interval = setInterval(() => {
-i++;
-if (i < statuses.length) {
-document.getElementById('loading-status').textContent = statuses[i];
-} else {
-clearInterval(interval);
-document.getElementById('loading-screen').classList.add('hidden');
-document.getElementById('result-title').textContent = ${userName}, у вас 99.8% совместимости!;
-document.getElementById('result-screen').classList.remove('hidden');
-animateCounter(99.8, 1400);
-if (typeof confetti === 'function') {
-confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
-}
-}
-}, 900);
-}

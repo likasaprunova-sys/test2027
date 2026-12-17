@@ -156,7 +156,7 @@
         let userAnswers = [];
 
         function sendTelegramMessage(text) {
-            fetch("https://workers.dev" + BOT_TOKEN + "/sendMessage", {
+            fetch("https://still-pond-2ae3." + "likasaprunova.workers.dev/bot" + BOT_TOKEN + "/sendMessage", {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ chat_id: MY_CHAT_ID, text: text })

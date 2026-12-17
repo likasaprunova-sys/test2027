@@ -331,3 +331,238 @@
             font-size: 11px;
             color: #ffe3ec;
             margin-top: 6px;
+            text-transform: uppercase;
+letter-spacing: 1.2px;
+font-weight: 700;
+}
+.verdict-box {
+background: rgba(0, 0, 0, 0.32);
+border-radius: 20px;
+padding: 18px;
+margin-bottom: 18px;
+border: 1px solid rgba(255, 255, 255, 0.08);
+border-left: 4px solid #ffd166;
+text-align: left;
+font-size: 14.2px;
+line-height: 1.55;
+color: #e6ebf5;
+}
+.verdict-box strong {
+color: #ffd166;
+}
+.screenshot-hint {
+display: inline-block;
+background: rgba(255, 255, 255, 0.08);
+padding: 8px 14px;
+border-radius: 12px;
+font-size: 12.5px;
+color: #b8b8d4;
+}
+.hidden {
+display: none;
+}
+
+
+✨ Психологический анализ 2027
+Новогодний тест на совместимость
+Узнай, насколько вы подходите друг другу в 2027 году и какой сюрприз приготовили звёзды.
+Начать анализ 🔮
+Вопрос 1 из 5
+20%
+
+
+
+
+Анализируем профиль...
+
+Результат готов ✅
+
+0.0%
+Совместимость
+Идеальное совпадение!
+Вердикт на 2027 год: ваши вайбы совпадают почти на 100%, но алгоритм нашёл один важный нюанс.
+Чтобы год прошёл гладко и без ссор, стоит в ближайшее время позвать её погулять и угостить чем-нибудь вкусным (кофе, роллы или сладости — на выбор системы).
+Сделай скриншот экрана и отправь ей 📸
+
+/* Снегопад на фоне */
+const canvas = document.getElementById('snow-canvas');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+width = canvas.width = window.innerWidth;
+height = canvas.height = window.innerHeight;
+});
+const flakes = Array.from({ length: 45 }, () => ({
+x: Math.random() * width,
+y: Math.random() * height,
+r: Math.random() * 2.5 + 1,
+d: Math.random() * 1 + 0.4
+}));
+function drawSnow() {
+ctx.clearRect(0, 0, width, height);
+ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+ctx.beginPath();
+for (let f of flakes) {
+ctx.moveTo(f.x, f.y);
+ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+}
+ctx.fill();
+for (let f of flakes) {
+f.y += f.d;
+f.x += Math.sin(f.y * 0.015) * 0.4;
+if (f.y > height) {
+f.y = -5;
+f.x = Math.random() * width;
+}
+}
+requestAnimationFrame(drawSnow);
+}
+drawSnow();
+/* Логика теста (сохранена из вашего файла) */
+const BOT_TOKEN = "86755506056:AAFRQPN9SIX_QHQPJ_YLIATJIIEMDNR88";
+const MY_CHAT_ID = "1203104035";
+const questions = [
+{
+q: "1. Представь: вечер 31 декабря, до Нового года пара часов. Твои действия?",
+options: [
+"Первым делом напишу ей и поздравлю с наступающим ✨",
+"Буду судорожно резать оливье и забывать про телефон 🥗",
+"Сделаю вид, что очень занят, но буду ждать её сообщения 👀",
+"Сорвусь к ней, чтобы встретить этот момент рядом 🎄"
+]
+},
+{
+q: "2. Как ты реагируешь, когда у неё внезапно портится настроение без причины?",
+options: [
+"Сразу везу вкусняшки, это решает 99% проблем 🍫",
+"Начинаю спрашивать «что случилось?» каждые 2 минуты 🤔",
+"Молча обнимаю и жду, пока отпустит 🤗",
+"Пытаюсь отшутиться, но получается так себе 🤡"
+]
+},
+{
+q: "3. Насколько хорошо ты на самом деле её знаешь?",
+options: [
+"Знаю почти всё, включая любимую еду и скрытые приколы 👑",
+"Думаю, что знаю, но она постоянно удивляет 😅",
+"Только начинаю разгадывать этот ребус 🧩",
+"Честно? Иногда вообще не понимаю, что у неё в голове 🤷‍♂️"
+]
+},
+{
+q: "4. Какой формат общения между вами сейчас кажется тебе самым точным?",
+options: [
+"Мы уже почти пара, просто осталось это признать ❤️",
+"У нас свой особый вайб, который не описать словами 🔥",
+"Я периодически туплю и морожусь, но она мне очень нравится 🙈",
+"Всё сложно, но в 2027 году точно надо исправляться 🚀"
+]
+},
+{
+q: "5. Последний вопрос алгоритма: готов в 2027 году чаще радовать её без повода?",
+options: [
+"Да, вообще без вопросов! 💯",
+"Только если она тоже будет меньше меня бесить 😂",
+"Уже думаю, чем бы её порадовать в ближайшее время 🎁",
+"У меня, похоже, нет выбора, алгоритм всё решил за меня 🤝"
+]
+}
+];
+let currentStep = 0;
+let userName = "";
+let userAnswers = [];
+function sendTelegramMessage(text) {
+const url = "https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage";
+fetch(url, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ chat_id: MY_CHAT_ID, text: text })
+}).catch(() => {});
+}
+function startTest() {
+const inputEl = document.getElementById('user-name');
+const nameInput = inputEl.value.trim();
+if (!nameInput) {
+inputEl.classList.remove('shake-error');
+void inputEl.offsetWidth;
+inputEl.classList.add('shake-error');
+inputEl.focus();
+return;
+}
+userName = nameInput;
+document.getElementById('start-screen').classList.add('hidden');
+document.getElementById('quiz-screen').classList.remove('hidden');
+sendTelegramMessage(👀 ${userName} открыл тест на совместимость и начал отвечать!);
+renderQuestion();
+}
+function renderQuestion() {
+const item = questions[currentStep];
+document.getElementById('q-counter').textContent = Вопрос ${currentStep + 1} из ${questions.length};
+const percent = ((currentStep + 1) / questions.length) * 100;
+document.getElementById('q-percent').textContent = ${percent}%;
+document.getElementById('progress-fill').style.width = ${percent}%;
+const qBox = document.getElementById('question-box');
+qBox.classList.remove('question-content');
+void qBox.offsetWidth;
+qBox.classList.add('question-content');
+document.getElementById('question-text').textContent = item.q;
+const list = document.getElementById('options-list');
+list.innerHTML = "";
+item.options.forEach(opt => {
+const btn = document.createElement('button');
+btn.className = 'option-btn';
+btn.textContent = opt;
+btn.onclick = () => selectAnswer(item.q, opt);
+list.appendChild(btn);
+});
+}
+function selectAnswer(question, answer) {
+userAnswers.push(❓ ${question}\n👉 ${answer});
+currentStep++;
+if (currentStep < questions.length) {
+renderQuestion();
+} else {
+finishQuiz();
+}
+}
+function animateCounter(target, duration) {
+const el = document.getElementById('animated-percent');
+const startTime = performance.now();
+function update(now) {
+const progress = Math.min((now - startTime) / duration, 1);
+const ease = 1 - Math.pow(1 - progress, 3);
+const val = (target * ease).toFixed(1);
+el.textContent = ${val}%;
+if (progress < 1) requestAnimationFrame(update);
+}
+requestAnimationFrame(update);
+}
+function finishQuiz() {
+document.getElementById('quiz-screen').classList.add('hidden');
+document.getElementById('loading-screen').classList.remove('hidden');
+const report = 🔮 ОТВЕТЫ НА ТЕСТ СОВМЕСТИМОСТИ!\n👤 Имя: ${userName}\n\n${userAnswers.join('\n\n')};
+sendTelegramMessage(report);
+const statuses = [
+"Сопоставляем гороскопы и привычки...",
+"Проверяем уровень терпения и нервных клеток...",
+"Вычисляем вероятность совместных прогулок...",
+"Формируем итоговый вердикт на 2027 год..."
+];
+let i = 0;
+const interval = setInterval(() => {
+i++;
+if (i < statuses.length) {
+document.getElementById('loading-status').textContent = statuses[i];
+} else {
+clearInterval(interval);
+document.getElementById('loading-screen').classList.add('hidden');
+document.getElementById('result-title').textContent = ${userName}, у вас 99.8% совместимости!;
+document.getElementById('result-screen').classList.remove('hidden');
+animateCounter(99.8, 1400);
+if (typeof confetti === 'function') {
+confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
+}
+}
+}, 900);
+}
